@@ -32,7 +32,7 @@ O comando `make demo` roda [`examples/01_bridge_quickstart.py`](examples/01_brid
 
 ---
 
-## Principais Resultados (Síntese Honesta dos 4 Protocolos)
+## Principais Resultados (Síntese dos 4 Protocolos)
 
 Avaliação em malha fechada em **10 sementes por tarefa** (ICs de 95% de Wilson, McNemar exato com Holm–Bonferroni e testes pareados de não-inferioridade de Tango em [`results/README.md`](results/README.md) e [`docs/paper/FACTS_AND_SPECS.md`](docs/paper/FACTS_AND_SPECS.md)). As tarefas `[0..7]` são **calibradas**; `[8, 9]` permanecem **fora da calibração** (zero vazamento verificado) para medir generalização *zero-shot*.
 
