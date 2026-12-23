@@ -16,7 +16,7 @@ flowchart TB
 
 ---
 
-## Teste em 60 Segundos (Apenas CPU — Sem GPU, Sem MuJoCo, Sem Downloads)
+## Teste (Apenas CPU)
 
 Você pode instalar o núcleo do projeto e testar a ponte ao vivo em qualquer notebook comum em menos de um minuto:
 
