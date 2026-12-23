@@ -1,0 +1,167 @@
+# Thematic config: benchmarks/configs/experiments/01_protocols/goal_text_zeroshot_8b.yaml
+# Provenance (RTX 5090 campaign): legacy_run_id = libero_goal_10tasks_10seeds
+# Note: paraphrase_prompts aligned to the verified fixed map (see docs/paper/FACTS_AND_SPECS.md Section 4.1).
+experiment_name: goal_text_zeroshot_8b
+description: 'LIBERO-Goal (10 tarefas, 10 sementes): Protocolo de texto zero-shot (goal_aligned, Qwen3-VL-8B), Oraculo SmolVLA
+  e 4 controles negativos'
+sender_model_id: Qwen/Qwen3-VL-8B-Instruct
+sender_revision: main
+receiver_model_id: lerobot/smolvla_libero
+receiver_revision: main
+dataset_id: lerobot/libero
+task_suite: libero_goal
+target_task_ids:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+train_task_ids:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+held_out_task_ids:
+- 8
+- 9
+eval_seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+train_eps_per_task: 18
+val_eps_per_task: 4
+eval_eps_per_task: 4
+keyframe_fracs:
+- 0.0
+- 0.2
+- 0.4
+- 0.6
+- 0.8
+chunk_size: 50
+n_action_steps: 10
+action_dim: 7
+state_dim: 8
+max_env_steps: 300
+slow_refresh_steps: 50
+text_comm_style: goal_aligned
+env_fps: 20
+observation_height: 256
+observation_width: 256
+mujoco_gl: egl
+flip_images: true
+extracted_layers:
+- 18
+- 36
+drop_token0: true
+token0_policy: drop_first_valid_token
+ambiguous_prompt: '
+
+  '
+warmstart_checkpoint: 500M_full_2500_250_250/best_bridge.pt
+swap_task_map:
+  0: 1
+  1: 2
+  2: 3
+  3: 4
+  4: 5
+  5: 6
+  6: 7
+  7: 8
+  8: 9
+  9: 0
+paraphrase_prompts:
+  0: pull open the middle cabinet drawer
+  1: place the bowl onto the stovetop
+  2: set the wine bottle atop the cabinet
+  3: pull open the upper drawer and place the bowl in it
+  4: place the bowl atop the wooden cabinet
+  5: slide the plate toward the front edge of the stove
+  6: put the cream cheese inside the bowl
+  7: switch on the stovetop burner
+  8: place the bowl onto the plate
+  9: move the wine bottle onto the wine rack
+calibration:
+  epochs: 40
+  bridge_lr: 8.0e-05
+  alpha_lr: 0.002
+  weight_decay: 0.01
+  grad_clip_norm: 1.0
+  warmup_ratio: 0.1
+  min_warmup_steps: 5
+  alpha_min: 0.15
+  alpha_max: 0.85
+  alpha_init: 0.35
+  margin_target: 0.35
+  floor_margin: 0.05
+  weight_margin: 1.0
+  weight_floor: 0.5
+  weight_ortho: 0.25
+  weight_l16_anchor: 0.05
+  grad_accum_steps: 1
+  eval_every_epochs: 2
+  seed: 42
+  learned_null_steps: 20
+  learned_null_lr: 0.01
+causal_conditions:
+- name: vla_alone_ambiguous
+  use_bridge: false
+  prompt_mode: ambiguous
+  alpha_mode: zero
+  description: Frozen SmolVLA with ambiguous prompt and zero latent injection
+- name: learned_null
+  use_bridge: true
+  prompt_mode: learned_null
+  alpha_mode: calibrated
+  description: Frozen SmolVLA with ambiguous local prompt + calibrated scene-independent unit-L2 null latent
+- name: norm_matched_noise
+  use_bridge: true
+  prompt_mode: norm_matched_noise
+  alpha_mode: calibrated
+  description: Frozen SmolVLA with ambiguous local prompt + Gaussian noise matched to bridge gamma norm
+- name: latent_bridge_correct
+  use_bridge: true
+  prompt_mode: oracle
+  alpha_mode: calibrated
+  description: Frozen SmolVLA with ambiguous local prompt + matched Qwen3-VL latent
+- name: latent_bridge_static_t0
+  use_bridge: true
+  prompt_mode: oracle
+  alpha_mode: calibrated
+  slow_refresh_steps: 9999
+  description: Frozen SmolVLA with ambiguous local prompt + matched Qwen3-VL latent computed once at t=0
+- name: latent_bridge_paraphrase
+  use_bridge: true
+  prompt_mode: paraphrase
+  alpha_mode: calibrated
+  description: Frozen SmolVLA with ambiguous local prompt + Qwen3-VL latent from unseen paraphrased task prompt
+- name: latent_bridge_swapped
+  use_bridge: true
+  prompt_mode: swapped_task
+  alpha_mode: calibrated
+  description: Frozen SmolVLA with ambiguous local prompt + swapped-task Qwen3-VL latent
+- name: text_comm
+  use_bridge: false
+  prompt_mode: text_cot
+  alpha_mode: zero
+  description: Frozen SmolVLA conditioned on Qwen3-VL generated goal-aligned text command
+- name: vla_oracle_text
+  use_bridge: false
+  prompt_mode: oracle
+  alpha_mode: zero
+  description: Frozen SmolVLA with ground-truth task text and zero latent injection

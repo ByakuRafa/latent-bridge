@@ -1,0 +1,131 @@
+# Thematic config: benchmarks/configs/experiments/05_ablations/goal_ablation_refresh_cadence.yaml
+# Provenance (RTX 5090 campaign): legacy_run_id = libero_goal_gen_v1_refresh_curve
+experiment_name: goal_ablation_refresh_cadence
+description: 'Ablacao de cadencia do ciclo lento (LIBERO-Goal): R in {10, 20, 50, static_t0} vs texto zero-shot (10 sementes)'
+sender_model_id: Qwen/Qwen3-VL-8B-Instruct
+sender_revision: main
+receiver_model_id: lerobot/smolvla_libero
+receiver_revision: main
+dataset_id: lerobot/libero
+checkpoint_path: checkpoints/libero_goal_gen_v1/best_bridge_libero_goal.pt
+task_suite: libero_goal
+target_task_ids:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+train_task_ids:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+held_out_task_ids:
+- 8
+- 9
+eval_seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+train_eps_per_task: 18
+val_eps_per_task: 4
+eval_eps_per_task: 4
+keyframe_fracs:
+- 0.0
+- 0.2
+- 0.4
+- 0.6
+- 0.8
+num_latents: 32
+bridge_type: cross_attention
+layer_mode: dual
+chunk_size: 50
+n_action_steps: 10
+action_dim: 7
+state_dim: 8
+max_env_steps: 300
+slow_refresh_steps: 50
+text_comm_style: goal_aligned
+env_fps: 20
+observation_height: 256
+observation_width: 256
+mujoco_gl: egl
+flip_images: true
+extracted_layers:
+- 18
+- 36
+drop_token0: true
+token0_policy: drop_first_valid_token
+ambiguous_prompt: '
+
+  '
+warmstart_checkpoint: null
+swap_task_map:
+  0: 1
+  1: 2
+  2: 3
+  3: 4
+  4: 5
+  5: 6
+  6: 7
+  7: 8
+  8: 9
+  9: 0
+paraphrase_prompts:
+  0: pull open the middle cabinet drawer
+  1: place the bowl onto the stovetop
+  2: set the wine bottle atop the cabinet
+  3: pull open the upper drawer and place the bowl in it
+  4: place the bowl atop the wooden cabinet
+  5: slide the plate toward the front edge of the stove
+  6: put the cream cheese inside the bowl
+  7: switch on the stovetop burner
+  8: place the bowl onto the plate
+  9: move the wine bottle onto the wine rack
+causal_conditions:
+- name: latent_bridge_r10
+  use_bridge: true
+  prompt_mode: oracle
+  alpha_mode: calibrated
+  slow_refresh_steps: 10
+  description: Matched Qwen3-VL latent refreshed every 10 env steps
+- name: latent_bridge_r20
+  use_bridge: true
+  prompt_mode: oracle
+  alpha_mode: calibrated
+  slow_refresh_steps: 20
+  description: Matched Qwen3-VL latent refreshed every 20 env steps
+- name: latent_bridge_r50
+  use_bridge: true
+  prompt_mode: oracle
+  alpha_mode: calibrated
+  slow_refresh_steps: 50
+  description: Matched Qwen3-VL latent refreshed every 50 env steps
+- name: latent_bridge_static_t0
+  use_bridge: true
+  prompt_mode: oracle
+  alpha_mode: calibrated
+  slow_refresh_steps: 9999
+  description: Matched Qwen3-VL latent computed once at t=0
+- name: text_comm
+  use_bridge: false
+  prompt_mode: text_cot
+  alpha_mode: zero
+  slow_refresh_steps: 50
+  description: Goal-aligned text communication baseline from Qwen3-VL refreshed every 50 steps

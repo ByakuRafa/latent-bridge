@@ -1,0 +1,41 @@
+name: "v100_cluster"
+description: "Slurm NVIDIA V100 cluster (Volta sm_70, 16 GB / 32 GB) with fp16 isfinite guard"
+target_arch: "sm_70"
+supported_compute_capabilities:
+  - "sm_70"
+execution_mode: "cached_sender"
+supported_execution_modes:
+  - "cached_sender"
+  - "coresident_v100_32g"
+  - "multi_gpu_2x16g"
+
+sender_model_id: "Qwen/Qwen3-VL-8B-Instruct"
+receiver_model_id: "lerobot/smolvla_base"
+
+sender_dtype: "float16"
+receiver_dtype: "float16"
+bridge_dtype: "float32"
+precision_fallback: "bf16_emulated"
+supported_precision_fallbacks:
+  - "bf16_emulated"
+  - "float32"
+
+attn_implementation: "sdpa"
+attn_fallback: "eager"
+forbidden_attn_implementations:
+  - "flash_attention_2"
+
+sender_device_map: "auto"
+receiver_device: "cuda:1"
+sender_extraction_mode: "forward_hooks"
+supported_extraction_modes:
+  - "hidden_states"
+  - "forward_hooks"
+
+fp16_isfinite_guard: true
+min_vram_gb: 15.0
+enforce_legacy_36gb_gate: false
+requires_cuda: true
+requires_mujoco: true
+mujoco_gl: "egl"
+offline_mode: true

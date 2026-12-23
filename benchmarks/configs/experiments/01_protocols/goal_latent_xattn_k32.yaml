@@ -1,0 +1,205 @@
+# Thematic config: benchmarks/configs/experiments/01_protocols/goal_latent_xattn_k32.yaml
+# Provenance (RTX 5090 campaign): legacy_run_id = libero_goal_gen_v1
+experiment_name: goal_latent_xattn_k32
+description: 'LIBERO-Goal (10 tarefas, 10 sementes): LatentBridge Cross-Attention K=32 com emissor Qwen3-VL-8B congelado e
+  controles causais'
+sender_model_id: Qwen/Qwen3-VL-8B-Instruct
+sender_revision: main
+receiver_model_id: lerobot/smolvla_libero
+receiver_revision: main
+dataset_id: lerobot/libero
+task_suite: libero_goal
+target_task_ids:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+train_task_ids:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+held_out_task_ids:
+- 8
+- 9
+eval_seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+train_eps_per_task: 18
+val_eps_per_task: 4
+eval_eps_per_task: 4
+keyframe_fracs:
+- 0.0
+- 0.2
+- 0.4
+- 0.6
+- 0.8
+paraphrases_per_sample: 2
+num_latents: 32
+chunk_size: 50
+n_action_steps: 10
+action_dim: 7
+state_dim: 8
+max_env_steps: 300
+slow_refresh_steps: 50
+text_comm_style: goal_aligned
+env_fps: 20
+observation_height: 256
+observation_width: 256
+mujoco_gl: egl
+flip_images: true
+extracted_layers:
+- 18
+- 36
+drop_token0: true
+token0_policy: drop_first_valid_token
+ambiguous_prompt: '
+
+  '
+warmstart_checkpoint: null
+swap_task_map:
+  0: 1
+  1: 2
+  2: 3
+  3: 4
+  4: 5
+  5: 6
+  6: 7
+  7: 8
+  8: 9
+  9: 0
+train_paraphrases_by_task:
+  0:
+  - open up the center drawer of the wooden cabinet
+  - pull out the middle drawer
+  - grasp and open the cabinet's middle drawer
+  - slide open the second drawer of the cabinet
+  - unlatch and pull open the middle drawer
+  1:
+  - set the bowl on top of the stove
+  - move the bowl onto the burner stove
+  - pick up the bowl and put it on the stove
+  - transfer the bowl onto the cooking stove
+  - rest the bowl on the flat stove
+  2:
+  - place the wine bottle on the upper surface of the cabinet
+  - move the bottle of wine onto the top of the wooden cabinet
+  - pick up the wine bottle and put it on the cabinet top
+  - lift the wine bottle and rest it on top of the cabinet
+  - put the bottle onto the cabinet's top
+  3:
+  - slide open the top cabinet drawer and put the bowl inside
+  - open the uppermost drawer and set the bowl inside it
+  - pull out the top drawer and place the bowl into it
+  - unlatch the top drawer then put the bowl inside
+  - open the cabinet's top drawer and drop the bowl in
+  4:
+  - set the bowl on the upper surface of the cabinet
+  - move the bowl onto the top of the cabinet
+  - pick up the bowl and put it on the cabinet top
+  - lift the bowl and place it on top of the cabinet
+  - rest the bowl atop the cabinet
+  5:
+  - move the plate forward in front of the stove
+  - shove the plate closer to the stove's front
+  - nudge the plate up to the front of the stove
+  - push the dinner plate in front of the stove
+  - slide the plate over to the front side of the stove
+  6:
+  - place the cream cheese box into the bowl
+  - set the cream cheese inside the bowl
+  - move the cream cheese into the bowl
+  - pick up the cream cheese and drop it in the bowl
+  - put the block of cream cheese into the bowl
+  7:
+  - turn the stove knob to switch it on
+  - activate the stove burner
+  - power on the tabletop stove
+  - twist the knob to turn on the stove
+  - flip on the cooking stove
+paraphrase_prompts:
+  0: pull open the middle cabinet drawer
+  1: place the bowl onto the stovetop
+  2: set the wine bottle atop the cabinet
+  3: pull open the upper drawer and place the bowl in it
+  4: place the bowl atop the wooden cabinet
+  5: slide the plate toward the front edge of the stove
+  6: put the cream cheese inside the bowl
+  7: switch on the stovetop burner
+  8: place the bowl onto the plate
+  9: move the wine bottle onto the wine rack
+calibration:
+  epochs: 40
+  bridge_lr: 8.0e-05
+  alpha_lr: 0.002
+  weight_decay: 0.01
+  grad_clip_norm: 1.0
+  warmup_ratio: 0.1
+  min_warmup_steps: 5
+  alpha_min: 0.15
+  alpha_max: 0.85
+  alpha_init: 0.35
+  margin_target: 0.35
+  floor_margin: 0.05
+  weight_margin: 0.05
+  weight_floor: 0.5
+  weight_ortho: 0.0
+  weight_l16_anchor: 0.05
+  oracle_distill_weight: 1.0
+  geometry_preserve_weight: 0.5
+  sender_noise_std: 0.02
+  grad_accum_steps: 1
+  eval_every_epochs: 2
+  seed: 42
+  learned_null_steps: 20
+  learned_null_lr: 0.01
+causal_conditions:
+- name: vla_alone_ambiguous
+  use_bridge: false
+  prompt_mode: ambiguous
+  alpha_mode: zero
+  description: Frozen SmolVLA with ambiguous prompt and zero latent injection
+- name: learned_null
+  use_bridge: true
+  prompt_mode: learned_null
+  alpha_mode: calibrated
+  description: Frozen SmolVLA with ambiguous local prompt + calibrated scene-independent unit-L2 null latent
+- name: latent_bridge_correct
+  use_bridge: true
+  prompt_mode: oracle
+  alpha_mode: calibrated
+  description: Frozen SmolVLA with ambiguous local prompt + matched Qwen3-VL latent
+- name: latent_bridge_static_t0
+  use_bridge: true
+  prompt_mode: oracle
+  alpha_mode: calibrated
+  slow_refresh_steps: 9999
+  description: Frozen SmolVLA with ambiguous local prompt + matched Qwen3-VL latent computed once at t=0
+- name: latent_bridge_paraphrase
+  use_bridge: true
+  prompt_mode: paraphrase
+  alpha_mode: calibrated
+  description: Frozen SmolVLA with ambiguous local prompt + Qwen3-VL latent from unseen paraphrased task prompt
+- name: latent_bridge_swapped
+  use_bridge: true
+  prompt_mode: swapped_task
+  alpha_mode: calibrated
+  description: Frozen SmolVLA with ambiguous local prompt + swapped-task Qwen3-VL latent

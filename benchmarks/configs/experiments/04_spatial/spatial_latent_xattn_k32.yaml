@@ -1,0 +1,213 @@
+# Thematic config: benchmarks/configs/experiments/04_spatial/spatial_latent_xattn_k32.yaml
+# Provenance (RTX 5090 campaign): legacy_run_id = libero_spatial_gen_v1_xattn
+experiment_name: spatial_latent_xattn_k32
+description: 'LIBERO-Spatial (10 tarefas, 10 sementes): LatentBridge Cross-Attention K=32 + controles + texto zero-shot +
+  Oraculo'
+sender_model_id: Qwen/Qwen3-VL-8B-Instruct
+sender_revision: main
+receiver_model_id: lerobot/smolvla_libero
+receiver_revision: main
+dataset_id: lerobot/libero
+sender_cache_dir: cache/libero_spatial_gen_v1/sender_cache
+benchmark_suite: libero_spatial
+task_suite: libero_spatial
+target_task_ids:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+train_task_ids:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+held_out_task_ids:
+- 8
+- 9
+eval_seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+train_eps_per_task: 18
+val_eps_per_task: 4
+eval_eps_per_task: 4
+keyframe_fracs:
+- 0.0
+- 0.2
+- 0.4
+- 0.6
+- 0.8
+paraphrases_per_sample: 2
+num_latents: 32
+bridge_type: cross_attention
+layer_mode: dual
+chunk_size: 50
+n_action_steps: 10
+action_dim: 7
+state_dim: 8
+max_env_steps: 300
+slow_refresh_steps: 50
+text_comm_style: goal_aligned
+env_fps: 20
+observation_height: 256
+observation_width: 256
+mujoco_gl: egl
+flip_images: true
+extracted_layers:
+- 18
+- 36
+drop_token0: true
+token0_policy: drop_first_valid_token
+ambiguous_prompt: '
+
+  '
+warmstart_checkpoint: null
+swap_task_map:
+  0: 1
+  1: 2
+  2: 3
+  3: 4
+  4: 5
+  5: 6
+  6: 7
+  7: 8
+  8: 9
+  9: 0
+train_paraphrases_by_task:
+  0:
+  - grab the black bowl located between the plate and ramekin and set it on the plate
+  - lift the black bowl sitting between the plate and the ramekin onto the plate
+  - move the black bowl from between the plate and ramekin onto the plate
+  - take the black bowl positioned between the plate and the ramekin and put it on the plate
+  - transfer the black bowl between the plate and ramekin onto the dinner plate
+  1:
+  - grab the black bowl beside the ramekin and set it on the plate
+  - lift the black bowl adjacent to the ramekin and put it onto the plate
+  - move the black bowl next to the ramekin over to the plate
+  - take the black bowl sitting beside the ramekin and place it on the plate
+  - transfer the black bowl next to the ramekin onto the dinner plate
+  2:
+  - grab the black bowl in the middle of the table and set it on the plate
+  - lift the black bowl from the center of the table onto the plate
+  - move the centrally placed black bowl onto the plate
+  - take the black bowl at the table center and put it on the plate
+  - transfer the black bowl from the tabletop center onto the dinner plate
+  3:
+  - grab the black bowl resting on the cookie box and set it on the plate
+  - lift the black bowl from atop the cookie box onto the plate
+  - move the black bowl sitting on the box of cookies onto the plate
+  - take the black bowl on top of the cookie box and put it on the plate
+  - transfer the black bowl from the cookie box onto the dinner plate
+  4:
+  - grab the black bowl inside the upper wooden cabinet drawer and set it on the plate
+  - lift the black bowl out of the cabinet's top drawer onto the plate
+  - move the black bowl from the top drawer of the cabinet onto the plate
+  - take the black bowl stored in the uppermost drawer and put it on the plate
+  - retrieve the black bowl from the top wooden drawer and place it on the plate
+  5:
+  - grab the black bowl resting atop the ramekin and set it on the plate
+  - lift the black bowl from on top of the ramekin onto the plate
+  - move the black bowl sitting on the ramekin over to the plate
+  - take the black bowl perched on the ramekin and put it on the plate
+  - transfer the black bowl from the ramekin onto the dinner plate
+  6:
+  - grab the black bowl beside the cookie box and set it on the plate
+  - lift the black bowl adjacent to the box of cookies onto the plate
+  - move the black bowl next to the cookie box over to the plate
+  - take the black bowl sitting beside the cookie box and put it on the plate
+  - transfer the black bowl next to the cookie box onto the dinner plate
+  7:
+  - grab the black bowl resting on the stove and set it on the plate
+  - lift the black bowl from the stovetop onto the plate
+  - move the black bowl sitting on the burner stove onto the plate
+  - take the black bowl on top of the stove and put it on the plate
+  - transfer the black bowl from the cooking stove onto the dinner plate
+paraphrase_prompts:
+  0: put the black bowl that sits between the plate and ramekin onto the plate
+  1: place the black bowl near the ramekin onto the plate
+  2: set the black bowl from the center of the tabletop onto the plate
+  3: place the black bowl perched atop the cookie box onto the plate
+  4: remove the black bowl from the top cabinet drawer and set it on the plate
+  5: place the black bowl resting on top of the ramekin onto the plate
+  6: place the black bowl right beside the cookie box onto the plate
+  7: set the black bowl from atop the stovetop onto the plate
+  8: set the black bowl beside the plate directly onto the plate
+  9: set the black bowl resting atop the wooden cabinet onto the plate
+calibration:
+  epochs: 40
+  bridge_lr: 8.0e-05
+  alpha_lr: 0.002
+  weight_decay: 0.01
+  grad_clip_norm: 1.0
+  warmup_ratio: 0.1
+  min_warmup_steps: 5
+  alpha_min: 0.15
+  alpha_max: 0.85
+  alpha_init: 0.35
+  margin_target: 0.35
+  floor_margin: 0.05
+  weight_margin: 0.05
+  weight_floor: 0.5
+  weight_ortho: 0.0
+  weight_l16_anchor: 0.05
+  oracle_distill_weight: 1.0
+  geometry_preserve_weight: 0.5
+  sender_noise_std: 0.02
+  grad_accum_steps: 1
+  eval_every_epochs: 2
+  seed: 42
+  learned_null_steps: 20
+  learned_null_lr: 0.01
+causal_conditions:
+- name: vla_alone_ambiguous
+  use_bridge: false
+  prompt_mode: ambiguous
+  alpha_mode: zero
+  description: Frozen SmolVLA on LIBERO-Spatial with ambiguous prompt and zero latent injection
+- name: learned_null
+  use_bridge: true
+  prompt_mode: learned_null
+  alpha_mode: calibrated
+  description: Frozen SmolVLA on LIBERO-Spatial with calibrated scene-independent unit-L2 null latent
+- name: latent_bridge_swapped
+  use_bridge: true
+  prompt_mode: swapped_task
+  alpha_mode: calibrated
+  description: Frozen SmolVLA on LIBERO-Spatial with swapped-task Qwen3-VL-8B latent
+- name: latent_bridge_correct
+  use_bridge: true
+  prompt_mode: oracle
+  alpha_mode: calibrated
+  description: Frozen SmolVLA on LIBERO-Spatial with matched Qwen3-VL-8B Cross-Attn K=32 latent
+- name: latent_bridge_paraphrase
+  use_bridge: true
+  prompt_mode: paraphrase
+  alpha_mode: calibrated
+  description: Frozen SmolVLA on LIBERO-Spatial with unseen paraphrase Qwen3-VL-8B Cross-Attn K=32 latent
+- name: text_comm
+  use_bridge: false
+  prompt_mode: text_cot
+  alpha_mode: zero
+  description: Frozen SmolVLA on LIBERO-Spatial conditioned on Qwen3-VL-8B goal_aligned text command
+- name: vla_oracle_text
+  use_bridge: false
+  prompt_mode: oracle
+  alpha_mode: zero
+  description: Frozen SmolVLA on LIBERO-Spatial with ground-truth canonical task text

@@ -1,0 +1,116 @@
+# Thematic config: benchmarks/configs/experiments/01_protocols/goal_text_fewshot_4b.yaml
+# Provenance (RTX 5090 campaign): legacy_run_id = p0_sprint_text_fewshot_goal_4b
+experiment_name: goal_text_fewshot_4b
+description: 'LIBERO-Goal (10 tarefas, 10 sementes): Protocolo de texto domain_fewshot (Qwen3-VL-4B, 0 parametros treinados)'
+sender_model_id: Qwen/Qwen3-VL-4B-Instruct
+sender_revision: main
+sender_layers: auto
+receiver_model_id: lerobot/smolvla_libero
+receiver_revision: main
+dataset_id: lerobot/libero
+task_suite: libero_goal
+target_task_ids:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+train_task_ids:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+held_out_task_ids:
+- 8
+- 9
+eval_seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+train_eps_per_task: 18
+val_eps_per_task: 4
+eval_eps_per_task: 4
+keyframe_fracs:
+- 0.0
+- 0.2
+- 0.4
+- 0.6
+- 0.8
+chunk_size: 50
+n_action_steps: 10
+action_dim: 7
+state_dim: 8
+max_env_steps: 300
+slow_refresh_steps: 50
+text_comm_mode: domain_fewshot
+text_comm_max_new_tokens: 28
+text_comm_max_words: 24
+env_fps: 20
+observation_height: 256
+observation_width: 256
+mujoco_gl: egl
+flip_images: true
+drop_token0: true
+token0_policy: drop_first_valid_token
+ambiguous_prompt: '
+
+  '
+swap_task_map:
+  0: 1
+  1: 2
+  2: 3
+  3: 4
+  4: 5
+  5: 6
+  6: 7
+  7: 8
+  8: 9
+  9: 0
+paraphrase_prompts:
+  0: pull open the middle cabinet drawer
+  1: place the bowl onto the stovetop
+  2: set the wine bottle atop the cabinet
+  3: pull open the upper drawer and place the bowl in it
+  4: place the bowl atop the wooden cabinet
+  5: slide the plate toward the front edge of the stove
+  6: put the cream cheese inside the bowl
+  7: switch on the stovetop burner
+  8: place the bowl onto the plate
+  9: move the wine bottle onto the wine rack
+causal_conditions:
+- name: text_comm_fewshot
+  use_bridge: false
+  prompt_mode: text_comm_fewshot
+  alpha_mode: zero
+  description: Frozen Qwen3-VL-4B with zero-leakage [0..7] domain_fewshot system prompt on canonical tasks [0..9]
+- name: text_comm_fewshot_paraphrase
+  use_bridge: false
+  prompt_mode: text_comm_fewshot_paraphrase
+  alpha_mode: zero
+  extra:
+    task_ids:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+  description: Frozen Qwen3-VL-4B with zero-leakage [0..7] domain_fewshot system prompt on unseen paraphrases [0..7]

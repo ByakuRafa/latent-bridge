@@ -1,0 +1,126 @@
+# Thematic config: benchmarks/configs/experiments/05_ablations/goal_ablation_ood_router_xattn.yaml
+# Provenance (RTX 5090 campaign): legacy_run_id = libero_goal_hybrid_router
+experiment_name: goal_ablation_ood_router_xattn
+description: 'Ablacao de roteamento OOD em t=0 (LIBERO-Goal): Roteador hibrido ingenuo sobre Cross-Attention K=32 (resultado
+  negativo: AUROC=0.465)'
+sender_model_id: Qwen/Qwen3-VL-8B-Instruct
+sender_revision: main
+receiver_model_id: lerobot/smolvla_libero
+receiver_revision: main
+dataset_id: lerobot/libero
+sender_cache_dir: cache/libero_goal_gen_v1/sender_cache
+checkpoint_path: checkpoints/libero_goal_gen_v1/best_bridge_libero_goal.pt
+ood_router_quantile: 0.05
+task_suite: libero_goal
+target_task_ids:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+train_task_ids:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+held_out_task_ids:
+- 8
+- 9
+eval_seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+train_eps_per_task: 18
+val_eps_per_task: 4
+eval_eps_per_task: 4
+keyframe_fracs:
+- 0.0
+- 0.2
+- 0.4
+- 0.6
+- 0.8
+num_latents: 32
+bridge_type: cross_attention
+layer_mode: dual
+chunk_size: 50
+n_action_steps: 10
+action_dim: 7
+state_dim: 8
+max_env_steps: 300
+slow_refresh_steps: 50
+text_comm_style: goal_aligned
+env_fps: 20
+observation_height: 256
+observation_width: 256
+mujoco_gl: egl
+flip_images: true
+extracted_layers:
+- 18
+- 36
+drop_token0: true
+token0_policy: drop_first_valid_token
+ambiguous_prompt: '
+
+  '
+warmstart_checkpoint: null
+swap_task_map:
+  0: 1
+  1: 2
+  2: 3
+  3: 4
+  4: 5
+  5: 6
+  6: 7
+  7: 8
+  8: 9
+  9: 0
+paraphrase_prompts:
+  0: pull open the middle cabinet drawer
+  1: place the bowl onto the stovetop
+  2: set the wine bottle atop the cabinet
+  3: pull open the upper drawer and place the bowl in it
+  4: place the bowl atop the wooden cabinet
+  5: slide the plate toward the front edge of the stove
+  6: put the cream cheese inside the bowl
+  7: switch on the stovetop burner
+  8: place the bowl onto the plate
+  9: move the wine bottle onto the wine rack
+causal_conditions:
+- name: hybrid_ood_router
+  use_bridge: true
+  prompt_mode: hybrid_ood_router
+  alpha_mode: calibrated
+  description: Zero-leakage t=0 cosine-centroid OOD router (LatentBridge if s_max >= tau, else goal_aligned text_comm) on
+    all tasks [0..9]
+- name: hybrid_ood_router_paraphrase
+  use_bridge: true
+  prompt_mode: hybrid_ood_router_paraphrase
+  alpha_mode: calibrated
+  extra:
+    task_ids:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+  description: Zero-leakage t=0 OOD router evaluated on unseen paraphrases for seen tasks [0..7] to verify low paraphrase
+    FPR

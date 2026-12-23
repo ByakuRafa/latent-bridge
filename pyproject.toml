@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "latent-bridge"
+version = "1.0.0"
+description = "Continuous latent communication bridge between frozen VLM planners and frozen VLA controllers"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Rafael Blanco"}]
+requires-python = ">=3.10"
+dependencies = [
+    "pyyaml>=6.0",
+    "torch",
+    "numpy",
+]
+
+[project.optional-dependencies]
+# Note: `lerobot>=0.5` (including `lerobot[libero]>=0.7.0`) requires Python >= 3.12.
+embodied = [
+    "transformers>=4.45.0",
+    "accelerate>=0.34.0",
+    "huggingface_hub>=0.25.0",
+    "lerobot[libero]>=0.7.0",
+    "mujoco",
+    "num2words",
+    "qwen-vl-utils",
+    "einops",
+    "pillow",
+    "safetensors",
+]
+analysis = [
+    "matplotlib",
+    "scipy",
+    "scikit-learn",
+]
+dev = [
+    "pytest>=7.4",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+latent-bridge-check = "latent_bridge_bench.cli.check_environment:main"
+latent-bridge-cache = "latent_bridge_bench.cli.cache_sender:main"
+latent-bridge-train = "latent_bridge_bench.cli.train_bridge:main"
+latent-bridge-eval = "latent_bridge_bench.cli.eval_libero:main"
+
+[tool.setuptools]
+packages = [
+    "latent_bridge",
+    "latent_bridge.core",
+    "latent_bridge.bridges",
+    "latent_bridge.agents",
+    "latent_bridge.controllers",
+    "latent_bridge.data",
+    "latent_bridge.training",
+    "latent_bridge.runtime",
+    "latent_bridge_bench",
+    "latent_bridge_bench.data",
+    "latent_bridge_bench.evaluation",
+    "latent_bridge_bench.pipelines",
+    "latent_bridge_bench.runtime",
+    "latent_bridge_bench.cli",
+]
+
+[tool.setuptools.package-dir]
+latent_bridge = "engine/latent_bridge"
+latent_bridge_bench = "benchmarks/latent_bridge_bench"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["engine", "benchmarks"]
+markers = [
+    "gpu: tests requiring CUDA GPU hardware",
+    "slow: slow integration or model tests",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["engine", "benchmarks", "examples", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.ruff.lint.per-file-ignores]
+"benchmarks/scripts/*.py" = ["E501"]

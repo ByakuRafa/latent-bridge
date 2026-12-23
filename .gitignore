@@ -1,0 +1,37 @@
+# Python & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Heavy runtime artifacts (never committed to Git)
+cache/
+checkpoints/
+outputs/
+logs/
+.hf_cache/
+.libero/
+
+# Binary archives, weights & videos
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.ckpt
+*.mp4
+*.webm
+*.avi
+*.zip
+*.tar.gz
+*.bundle
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

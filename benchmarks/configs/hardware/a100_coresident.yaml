@@ -1,0 +1,36 @@
+name: "a100_coresident"
+description: "NVIDIA A100 40 GB / 80 GB (Ampere sm_80) co-resident bf16 profile"
+target_arch: "sm_80"
+supported_compute_capabilities:
+  - "sm_80"
+execution_mode: "coresident_bf16"
+supported_execution_modes:
+  - "coresident_bf16"
+  - "cached_sender"
+
+sender_model_id: "Qwen/Qwen3-VL-8B-Instruct"
+receiver_model_id: "lerobot/smolvla_base"
+
+sender_dtype: "bfloat16"
+receiver_dtype: "bfloat16"
+bridge_dtype: "float32"
+precision_fallback: "bfloat16"
+
+attn_implementation: "sdpa"
+attn_fallback: "eager"
+forbidden_attn_implementations: []
+
+sender_device_map: "cuda:0"
+receiver_device: "cuda:0"
+sender_extraction_mode: "hidden_states"
+supported_extraction_modes:
+  - "hidden_states"
+  - "forward_hooks"
+
+fp16_isfinite_guard: false
+min_vram_gb: 36.0
+enforce_legacy_36gb_gate: false
+requires_cuda: true
+requires_mujoco: true
+mujoco_gl: "egl"
+offline_mode: false

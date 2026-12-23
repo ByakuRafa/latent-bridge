@@ -1,0 +1,46 @@
+# Thematic config: benchmarks/configs/experiments/05_ablations/so100_offline_eval.yaml
+# Provenance (RTX 5090 campaign): legacy_run_id = so100_v3b_offline
+experiment_name: so100_offline_eval
+description: Avaliacao offline isolada em datasets reais SO-100 (pickplace + stacking)
+sender_model_id: Qwen/Qwen3-VL-8B-Instruct
+sender_revision: main
+receiver_model_id: lerobot/smolvla_base
+receiver_revision: main
+eval_datasets:
+- lerobot/svla_so100_pickplace
+- lerobot/svla_so100_stacking
+eval_episodes_per_dataset: 3
+episode_slice: eval_tail
+max_steps_per_episode: 30
+fast_to_slow_ratio: 10
+seed: 42
+ambiguous_prompt: '
+
+  '
+extracted_layers:
+- 18
+- 36
+drop_token0: true
+token0_policy: drop_first_valid_token
+alpha_eval: 0.35
+causal_conditions:
+- name: vla_alone_ambiguous
+  use_bridge: false
+  prompt_mode: ambiguous
+  alpha_mode: zero
+- name: vla_oracle_text
+  use_bridge: false
+  prompt_mode: oracle
+  alpha_mode: zero
+- name: latent_bridge_correct
+  use_bridge: true
+  prompt_mode: oracle
+  alpha_mode: calibrated
+- name: latent_bridge_swapped
+  use_bridge: true
+  prompt_mode: swapped_task
+  alpha_mode: calibrated
+- name: text_comm
+  use_bridge: false
+  prompt_mode: text_cot
+  alpha_mode: zero

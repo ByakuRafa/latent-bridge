@@ -1,0 +1,34 @@
+name: "dev_local"
+description: "Local Windows/Linux developer machine (CPU or light GPU, offline unit testing)"
+target_arch: "cpu"
+supported_compute_capabilities: []
+execution_mode: "offline_unit"
+supported_execution_modes:
+  - "offline_unit"
+
+sender_model_id: "Qwen/Qwen3-VL-8B-Instruct"
+receiver_model_id: "lerobot/smolvla_base"
+
+sender_dtype: "float32"
+receiver_dtype: "float32"
+bridge_dtype: "float32"
+precision_fallback: "float32"
+
+attn_implementation: "eager"
+attn_fallback: "eager"
+forbidden_attn_implementations: []
+
+sender_device_map: "cpu"
+receiver_device: "cpu"
+sender_extraction_mode: "hidden_states"
+supported_extraction_modes:
+  - "hidden_states"
+  - "forward_hooks"
+
+fp16_isfinite_guard: false
+min_vram_gb: 0.0
+enforce_legacy_36gb_gate: false
+requires_cuda: false
+requires_mujoco: false
+mujoco_gl: null
+offline_mode: true

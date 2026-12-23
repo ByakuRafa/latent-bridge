@@ -1,0 +1,14 @@
+# Portable, OS-agnostic default paths for latent-bridge.
+# Relative paths resolve against LATENT_BRIDGE_ROOT (or the repository root).
+# Override individual roots with:
+#   LATENT_BRIDGE_ROOT
+#   LATENT_BRIDGE_CHECKPOINT_ROOT
+#   LATENT_BRIDGE_CACHE_ROOT
+#   LATENT_BRIDGE_OUTPUT_ROOT
+#   LATENT_BRIDGE_HF_CACHE_ROOT
+
+checkpoints_root: "./checkpoints"
+cache_root: "./cache"
+outputs_root: "./outputs"
+hf_cache_root: null
+offline_mode: false

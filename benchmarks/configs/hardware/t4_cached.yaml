@@ -1,0 +1,36 @@
+name: "t4_cached"
+description: "NVIDIA T4 15 GB (Turing sm_75) cached sender profile"
+target_arch: "sm_75"
+supported_compute_capabilities:
+  - "sm_75"
+execution_mode: "cached_sender"
+supported_execution_modes:
+  - "cached_sender"
+
+sender_model_id: "Qwen/Qwen3-VL-8B-Instruct"
+receiver_model_id: "lerobot/smolvla_base"
+
+sender_dtype: "float16"
+receiver_dtype: "bfloat16"
+bridge_dtype: "float32"
+precision_fallback: "bf16_emulated"
+
+attn_implementation: "sdpa"
+attn_fallback: "eager"
+forbidden_attn_implementations:
+  - "flash_attention_2"
+
+sender_device_map: "cuda:0"
+receiver_device: "cuda:0"
+sender_extraction_mode: "forward_hooks"
+supported_extraction_modes:
+  - "hidden_states"
+  - "forward_hooks"
+
+fp16_isfinite_guard: true
+min_vram_gb: 14.0
+enforce_legacy_36gb_gate: false
+requires_cuda: true
+requires_mujoco: false
+mujoco_gl: "egl"
+offline_mode: false

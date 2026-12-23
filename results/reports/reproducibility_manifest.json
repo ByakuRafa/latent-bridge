@@ -1,0 +1,903 @@
+{
+  "episode_accounting": {
+    "experiments": [
+      {
+        "conditions": [
+          "latent_bridge_correct",
+          "latent_bridge_paraphrase",
+          "latent_bridge_swapped",
+          "learned_null",
+          "norm_matched_noise",
+          "text_comm",
+          "vla_alone_ambiguous",
+          "vla_oracle_text"
+        ],
+        "experiment": "libero_goal_10tasks",
+        "num_conditions": 8,
+        "num_episodes": 240,
+        "num_seeds": 3,
+        "num_tasks": 10,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "sender_model_id": null,
+        "status": "COMPLETED",
+        "task_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "task_suite": "libero_goal"
+      },
+      {
+        "conditions": [
+          "latent_bridge_correct",
+          "latent_bridge_paraphrase",
+          "latent_bridge_static_t0",
+          "latent_bridge_swapped",
+          "learned_null",
+          "norm_matched_noise",
+          "text_comm",
+          "vla_alone_ambiguous",
+          "vla_oracle_text"
+        ],
+        "experiment": "libero_goal_10tasks_10seeds",
+        "num_conditions": 9,
+        "num_episodes": 900,
+        "num_seeds": 10,
+        "num_tasks": 10,
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "sender_model_id": null,
+        "status": "COMPLETED",
+        "task_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "task_suite": "libero_goal"
+      },
+      {
+        "conditions": [
+          "latent_bridge_correct",
+          "latent_bridge_paraphrase",
+          "latent_bridge_swapped",
+          "learned_null",
+          "vla_alone_ambiguous"
+        ],
+        "experiment": "libero_goal_10tasks_k16",
+        "num_conditions": 5,
+        "num_episodes": 150,
+        "num_seeds": 3,
+        "num_tasks": 10,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "sender_model_id": null,
+        "status": "COMPLETED",
+        "task_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "task_suite": "libero_goal"
+      },
+      {
+        "conditions": [
+          "latent_bridge_correct",
+          "latent_bridge_paraphrase",
+          "latent_bridge_swapped",
+          "learned_null",
+          "vla_alone_ambiguous"
+        ],
+        "experiment": "libero_goal_10tasks_k16_10seeds",
+        "num_conditions": 5,
+        "num_episodes": 500,
+        "num_seeds": 10,
+        "num_tasks": 10,
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "sender_model_id": null,
+        "status": "COMPLETED",
+        "task_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "task_suite": "libero_goal"
+      },
+      {
+        "conditions": [
+          "latent_bridge_correct",
+          "latent_bridge_paraphrase",
+          "latent_bridge_swapped",
+          "learned_null",
+          "vla_alone_ambiguous"
+        ],
+        "experiment": "libero_goal_10tasks_k32_scratch",
+        "num_conditions": 5,
+        "num_episodes": 500,
+        "num_seeds": 10,
+        "num_tasks": 10,
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "sender_model_id": null,
+        "status": "COMPLETED",
+        "task_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "task_suite": "libero_goal"
+      },
+      {
+        "conditions": [
+          "latent_bridge_correct",
+          "latent_bridge_paraphrase",
+          "latent_bridge_swapped",
+          "learned_null",
+          "vla_alone_ambiguous"
+        ],
+        "experiment": "libero_goal_10tasks_k8",
+        "num_conditions": 5,
+        "num_episodes": 150,
+        "num_seeds": 3,
+        "num_tasks": 10,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "sender_model_id": null,
+        "status": "COMPLETED",
+        "task_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "task_suite": "libero_goal"
+      },
+      {
+        "conditions": [
+          "latent_bridge_correct",
+          "latent_bridge_paraphrase",
+          "latent_bridge_swapped",
+          "learned_null",
+          "vla_alone_ambiguous"
+        ],
+        "experiment": "libero_goal_10tasks_k8_10seeds",
+        "num_conditions": 5,
+        "num_episodes": 500,
+        "num_seeds": 10,
+        "num_tasks": 10,
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "sender_model_id": null,
+        "status": "COMPLETED",
+        "task_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "task_suite": "libero_goal"
+      },
+      {
+        "conditions": [
+          "latent_bridge_correct",
+          "latent_bridge_paraphrase",
+          "latent_bridge_static_t0",
+          "latent_bridge_swapped",
+          "learned_null",
+          "vla_alone_ambiguous"
+        ],
+        "experiment": "libero_goal_gen_v1",
+        "num_conditions": 6,
+        "num_episodes": 600,
+        "num_seeds": 10,
+        "num_tasks": 10,
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "sender_model_id": null,
+        "status": "COMPLETED",
+        "task_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "task_suite": "libero_goal"
+      },
+      {
+        "conditions": [
+          "latent_bridge_correct",
+          "latent_bridge_paraphrase",
+          "latent_bridge_swapped",
+          "learned_null",
+          "vla_alone_ambiguous"
+        ],
+        "experiment": "libero_goal_gen_v1_k1",
+        "num_conditions": 5,
+        "num_episodes": 500,
+        "num_seeds": 10,
+        "num_tasks": 10,
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "sender_model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "status": "COMPLETED",
+        "task_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "task_suite": "libero_goal"
+      },
+      {
+        "conditions": [
+          "latent_bridge_correct",
+          "latent_bridge_paraphrase",
+          "latent_bridge_swapped",
+          "learned_null",
+          "vla_alone_ambiguous"
+        ],
+        "experiment": "libero_goal_gen_v1_k2",
+        "num_conditions": 5,
+        "num_episodes": 500,
+        "num_seeds": 10,
+        "num_tasks": 10,
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "sender_model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "status": "COMPLETED",
+        "task_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "task_suite": "libero_goal"
+      },
+      {
+        "conditions": [
+          "latent_bridge_correct",
+          "latent_bridge_paraphrase",
+          "latent_bridge_swapped",
+          "learned_null",
+          "vla_alone_ambiguous"
+        ],
+        "experiment": "libero_goal_gen_v1_k4",
+        "num_conditions": 5,
+        "num_episodes": 500,
+        "num_seeds": 10,
+        "num_tasks": 10,
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "sender_model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "status": "COMPLETED",
+        "task_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "task_suite": "libero_goal"
+      },
+      {
+        "conditions": [
+          "latent_bridge_correct",
+          "latent_bridge_paraphrase",
+          "latent_bridge_swapped",
+          "learned_null",
+          "vla_alone_ambiguous"
+        ],
+        "experiment": "libero_goal_gen_v1_k8",
+        "num_conditions": 5,
+        "num_episodes": 500,
+        "num_seeds": 10,
+        "num_tasks": 10,
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "sender_model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "status": "COMPLETED",
+        "task_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "task_suite": "libero_goal"
+      },
+      {
+        "conditions": [
+          "latent_bridge_correct",
+          "latent_bridge_paraphrase",
+          "latent_bridge_swapped",
+          "learned_null",
+          "vla_alone_ambiguous"
+        ],
+        "experiment": "libero_goal_gen_v1_layer18_only",
+        "num_conditions": 5,
+        "num_episodes": 500,
+        "num_seeds": 10,
+        "num_tasks": 10,
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "sender_model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "status": "COMPLETED",
+        "task_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "task_suite": "libero_goal"
+      },
+      {
+        "conditions": [
+          "latent_bridge_correct",
+          "latent_bridge_paraphrase",
+          "latent_bridge_swapped",
+          "learned_null",
+          "vla_alone_ambiguous"
+        ],
+        "experiment": "libero_goal_gen_v1_layer36_only",
+        "num_conditions": 5,
+        "num_episodes": 500,
+        "num_seeds": 10,
+        "num_tasks": 10,
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "sender_model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "status": "COMPLETED",
+        "task_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "task_suite": "libero_goal"
+      },
+      {
+        "conditions": [
+          "latent_bridge_correct",
+          "latent_bridge_paraphrase",
+          "latent_bridge_swapped",
+          "learned_null",
+          "vla_alone_ambiguous"
+        ],
+        "experiment": "libero_goal_gen_v1_mlp_pool",
+        "num_conditions": 5,
+        "num_episodes": 500,
+        "num_seeds": 10,
+        "num_tasks": 10,
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "sender_model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "status": "COMPLETED",
+        "task_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "task_suite": "libero_goal"
+      },
+      {
+        "conditions": [
+          "latent_bridge_correct",
+          "latent_bridge_paraphrase",
+          "latent_bridge_static_t0",
+          "latent_bridge_swapped",
+          "learned_null",
+          "text_comm",
+          "vla_alone_ambiguous"
+        ],
+        "experiment": "libero_goal_gen_v1_qwen4b",
+        "num_conditions": 7,
+        "num_episodes": 700,
+        "num_seeds": 10,
+        "num_tasks": 10,
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "sender_model_id": "Qwen/Qwen3-VL-4B-Instruct",
+        "status": "COMPLETED",
+        "task_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "task_suite": "libero_goal"
+      },
+      {
+        "conditions": [
+          "latent_bridge_r10",
+          "latent_bridge_r20",
+          "latent_bridge_r50",
+          "latent_bridge_static_t0",
+          "text_comm"
+        ],
+        "experiment": "libero_goal_gen_v1_refresh_curve",
+        "num_conditions": 5,
+        "num_episodes": 500,
+        "num_seeds": 10,
+        "num_tasks": 10,
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "sender_model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "status": "COMPLETED",
+        "task_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "task_suite": "libero_goal"
+      },
+      {
+        "conditions": [
+          "hybrid_ood_router",
+          "hybrid_ood_router_paraphrase"
+        ],
+        "experiment": "libero_goal_hybrid_router",
+        "num_conditions": 2,
+        "num_episodes": 180,
+        "num_seeds": 10,
+        "num_tasks": 10,
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "sender_model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "status": "COMPLETED",
+        "task_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "task_suite": "libero_goal"
+      },
+      {
+        "conditions": [
+          "hybrid_ood_router",
+          "hybrid_ood_router_paraphrase"
+        ],
+        "experiment": "libero_goal_hybrid_router_mlp_pool",
+        "num_conditions": 2,
+        "num_episodes": 180,
+        "num_seeds": 10,
+        "num_tasks": 10,
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "sender_model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "status": "COMPLETED",
+        "task_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "task_suite": "libero_goal"
+      },
+      {
+        "conditions": [
+          "latent_bridge_correct",
+          "latent_bridge_swapped_crosstask",
+          "vla_alone_ambiguous",
+          "vla_oracle_text"
+        ],
+        "experiment": "libero_goal_v4",
+        "num_conditions": 4,
+        "num_episodes": 36,
+        "num_seeds": 3,
+        "num_tasks": 3,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "sender_model_id": null,
+        "status": "COMPLETED",
+        "task_ids": [
+          0,
+          5,
+          7
+        ],
+        "task_suite": "libero_goal"
+      },
+      {
+        "conditions": [
+          "latent_bridge_correct",
+          "latent_bridge_paraphrase",
+          "latent_bridge_static_t0",
+          "latent_bridge_swapped",
+          "learned_null",
+          "vla_alone_ambiguous"
+        ],
+        "experiment": "libero_multisuite_gen_v1",
+        "num_conditions": 6,
+        "num_episodes": 600,
+        "num_seeds": 10,
+        "num_tasks": 10,
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "sender_model_id": null,
+        "status": "COMPLETED",
+        "task_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "task_suite": "libero_goal"
+      },
+      {
+        "conditions": [
+          "latent_bridge_correct",
+          "latent_bridge_paraphrase",
+          "latent_bridge_static_t0",
+          "latent_bridge_swapped",
+          "learned_null",
+          "vla_alone_ambiguous"
+        ],
+        "experiment": "libero_zeroshot_v2",
+        "num_conditions": 6,
+        "num_episodes": 600,
+        "num_seeds": 10,
+        "num_tasks": 10,
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "sender_model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "status": "COMPLETED",
+        "task_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "task_suite": "libero_goal"
+      }
+    ],
+    "total_closed_loop_episodes": 9836,
+    "total_completed_experiments": 22
+  },
+  "generated_at_utc": "2026-12-15T22:18:24.472595+00:00",
+  "git": {
+    "commit": "f4b6d991887234e19e4ccddce81d394d73f3cfa8",
+    "commit_short": "f4b6d99",
+    "dirty": true
+  },
+  "hardware": {
+    "compute_capability": "sm_120",
+    "cpu_count": 32,
+    "cuda_runtime": "12.8",
+    "gpu_name": "NVIDIA GeForce RTX 5090",
+    "nvidia_driver": "620.73.04",
+    "os": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "software": {
+    "lerobot": "0.7.1",
+    "libero": "0.1.6",
+    "mujoco": "3.3.7",
+    "numpy": "2.5.4",
+    "python": "3.12.16",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.22.2"
+  }
+}
